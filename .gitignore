@@ -1,0 +1,6 @@
+keys.json
+*_key.txt
+voice_polish_settings.json
+voice_polish_gui_old.py
+__pycache__/
+*.pyc
