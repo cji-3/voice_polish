@@ -2,6 +2,37 @@
 
 按住一個鍵講話，放開後自動把話打到目前游標處——不是照抄辨識結果，而是先用 AI 潤飾：修同音字、依語意加標點、去掉贅字和重講的詞，保留原意和語氣。適合寫日記、寫程式註釋、打訊息、搜尋。
 
+## 快速部署
+
+需要 Windows、Python 3、NVIDIA GPU（whisper 用 CUDA）。在 PowerShell 依序執行：
+
+```powershell
+git clone https://github.com/cji-3/voice_polish.git
+cd voice_polish
+pip install faster-whisper sounddevice numpy pynput
+Copy-Item keys.example.json keys.json
+```
+
+然後用記事本打開 `keys.json`，把自己的 API key 填進去（至少 groq 或 gemini 其中一家，申請方式見下方「keys.json」）：
+
+```json
+{
+  "gemini": "你的key",
+  "groq": "你的key",
+  "openrouter": "",
+  "sambanova": ""
+}
+```
+
+最後啟動（repo 裡只有 `.py`，複製一份改副檔名就能無主控台雙擊啟動）：
+
+```powershell
+Copy-Item voice_polish_gui.py voice_polish_gui.pyw
+pythonw voice_polish_gui.pyw
+```
+
+第一次啟動會自動下載 whisper medium 模型約 1.5GB，等狀態變「就緒」後，按住 F9 講話、放開，潤飾後的文字會打到目前游標處。`keys.json` 已被 `.gitignore` 排除，不會被 commit 上去。
+
 ## 流程
 
 ```
@@ -113,7 +144,7 @@
 
 ## keys.json
 
-API key 放在程式同資料夾的 `keys.json`（主視窗有「開啟 keys.json」按鈕，沒有檔案會先建範本）：
+API key 放在程式同資料夾的 `keys.json`。repo 附了範本 `keys.example.json`（空值），複製成 `keys.json` 再填自己的 key；主視窗也有「開啟 keys.json」按鈕，沒有檔案會先建範本。key 到各家官網免費申請：Groq（console.groq.com）、Gemini（aistudio.google.com）、OpenRouter、SambaNova。
 
 ```json
 {
@@ -156,7 +187,8 @@ pip install faster-whisper sounddevice numpy pynput
 | `voice_polish_gui.pyw` | 主程式（雙擊啟動，無主控台） |
 | `voice_polish_gui.py` | 同一份主程式（除錯用） |
 | `voice_polish.ico` | 貓耳麥克風圖示（視窗／工作列／系統匣共用） |
-| `keys.json` | API key（自己填，不要外流） |
+| `keys.example.json` | API key 範本（複製成 `keys.json` 再填） |
+| `keys.json` | API key（自己填，不要外流；已被 .gitignore 排除） |
 | `voice_polish_settings.json` | 設定與麥克風選擇（程式自動寫） |
 | `voice_polish_gui_old.py` | 舊版 Neovim 語音寫程式版備份，不再使用 |
 | `README.md` | 本文件 |
